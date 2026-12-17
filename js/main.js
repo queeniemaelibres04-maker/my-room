@@ -39,7 +39,7 @@ function box(w, h, d, color, x, y, z, info) {
 }
 
 // floor and back walls
-const floor = box(10, 0.2, 10, 0x8a6a4f, 0, -0.1, 0);
+const floor = box(10, 0.2, 10, 0x9a6b45, 0, -0.1, 0);
 box(10, 5, 0.2, 0x35465a, 0, 2.5, -5);
 box(0.2, 5, 10, 0x2e3d50, -5, 2.5, 0);
 
