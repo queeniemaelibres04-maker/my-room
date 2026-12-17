@@ -38,10 +38,10 @@ function box(w, h, d, color, x, y, z, info) {
   return mesh;
 }
 
-// floor and back walls
+// floor and walls (cozy palette)
 const floor = box(10, 0.2, 10, 0x9a6b45, 0, -0.1, 0);
-box(10, 5, 0.2, 0x35465a, 0, 2.5, -5);
-box(0.2, 5, 10, 0x2e3d50, -5, 2.5, 0);
+box(10, 5, 0.2, 0x6b4e5f, 0, 2.5, -5);
+box(0.2, 5, 10, 0x5d4352, -5, 2.5, 0);
 
 // desk
 box(3.2, 0.15, 1.6, 0xd9a86f, 0, 1.2, 0, {
@@ -51,10 +51,11 @@ box(3.2, 0.15, 1.6, 0xd9a86f, 0, 1.2, 0, {
 [[-1.45,-0.65],[1.45,-0.65],[-1.45,0.65],[1.45,0.65]].forEach(([x,z]) =>
   box(0.12, 1.2, 0.12, 0xa8825d, x, 0.6, z));
 
-// laptop
+// laptop (opens Projects tab)
 box(0.9, 0.05, 0.6, 0xd9d9dc, 0.4, 1.3, 0.1, {
   title: "Laptop (raycasting)",
-  text: "When you click, Three.js shoots an invisible ray from the camera and tells you which object it hit first."
+  text: "When you click, Three.js shoots an invisible ray from the camera and tells you which object it hit first.",
+  tab: "projects"
 });
 const screen = box(0.9, 0.55, 0.04, 0x9fd3ff, 0.4, 1.6, -0.2);
 screen.rotation.x = -0.15;
@@ -71,11 +72,46 @@ const bulb = new THREE.Mesh(
 bulb.position.set(-1.4, 2.25, 0);
 scene.add(bulb);
 
-// bookshelf
+// bookshelf (opens Skills tab)
 box(1.2, 3.4, 0.5, 0x7d8f69, -3.6, 1.7, -4.4, {
   title: "Bookshelf (the animation loop)",
-  text: "The lamp bulb pulses because a function runs about 60 times a second and nudges its values a little each frame."
+  text: "The lamp bulb pulses because a function runs about 60 times a second and nudges its values a little each frame.",
+  tab: "skills"
 });
+
+// rug
+box(3.4, 0.03, 2.4, 0xb5654a, 0, 0.02, 1.8);
+
+// bed (opens Fun facts tab)
+box(2.2, 0.4, 3, 0x7a5a45, 3.3, 0.2, -2.9);
+box(2.0, 0.3, 2.8, 0xf0e4d0, 3.3, 0.55, -2.9, {
+  title: "Bed", text: "Click to read a few fun facts about me.", tab: "facts"
+});
+box(0.9, 0.2, 0.5, 0xe8b4a0, 3.3, 0.8, -4.1);
+
+// chair
+box(0.6, 0.1, 0.6, 0x6b4e5f, 0, 0.8, 1.2);
+box(0.6, 0.7, 0.1, 0x6b4e5f, 0, 1.2, 1.5);
+box(0.1, 0.8, 0.1, 0x4a3846, 0, 0.4, 1.2);
+
+// window
+box(1.6, 1.2, 0.05, 0x6a86b0, 1.0, 3.0, -4.88);
+
+// plant (opens About tab)
+const pot = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.25, 0.2, 0.4, 16),
+  new THREE.MeshStandardMaterial({ color: 0xb5654a })
+);
+pot.position.set(-2.2, 0.2, -4.2);
+scene.add(pot);
+const leaves = new THREE.Mesh(
+  new THREE.SphereGeometry(0.45, 16, 16),
+  new THREE.MeshStandardMaterial({ color: 0x6f9a6a })
+);
+leaves.position.set(-2.2, 0.85, -4.2);
+leaves.userData = { title: "Plant", text: "Click to read about me.", tab: "about" };
+clickable.push(leaves);
+scene.add(leaves);
 
 // 6. INTERACTION: mouse position -> ray -> which object?
 const raycaster = new THREE.Raycaster();
@@ -102,6 +138,7 @@ addEventListener("click", e => {
   if (hit) {
     document.getElementById("title").textContent = hit.object.userData.title;
     document.getElementById("text").textContent = hit.object.userData.text;
+    if (hit.object.userData.tab) openTab(hit.object.userData.tab);
   }
 });
 
@@ -123,3 +160,40 @@ addEventListener("resize", () => {
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
 });
+
+// 8. TABS: edit the text in tabContent to make it yours
+const tabContent = {
+  about:    { title: "About me",  items: ["Your name and a one-line intro", "What you are learning", "What you want to build"] },
+  skills:   { title: "Skills",    items: ["HTML", "CSS", "JavaScript", "Three.js (learning)", "Git and GitHub"] },
+  facts:    { title: "Fun facts", items: ["A fact about you", "Another fact", "A third fact"] },
+  projects: { title: "Projects",  items: ["My 3D room: an interactive portfolio built with Three.js"] }
+};
+
+const tabButtons = document.querySelectorAll("#tabs button");
+const tabPanel = document.getElementById("tabpanel");
+
+function openTab(name) {
+  if (!tabPanel || !tabContent[name]) return; // does nothing if the tab HTML isn't added yet
+  const data = tabContent[name];
+  document.getElementById("tabTitle").textContent = data.title;
+  const list = document.createElement("ul");
+  data.items.forEach(t => {
+    const li = document.createElement("li");
+    li.textContent = t;
+    list.appendChild(li);
+  });
+  document.getElementById("tabBody").replaceChildren(list);
+  tabPanel.hidden = false;
+  tabButtons.forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+}
+
+if (tabPanel) {
+  tabButtons.forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
+  document.getElementById("closeTab").addEventListener("click", () => {
+    tabPanel.hidden = true;
+    tabButtons.forEach(b => b.classList.remove("active"));
+  });
+  // stop clicks on the tabs from also clicking objects behind them
+  document.getElementById("tabs").addEventListener("click", e => e.stopPropagation());
+  tabPanel.addEventListener("click", e => e.stopPropagation());
+}
