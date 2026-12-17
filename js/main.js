@@ -44,7 +44,7 @@ box(10, 5, 0.2, 0x35465a, 0, 2.5, -5);
 box(0.2, 5, 10, 0x2e3d50, -5, 2.5, 0);
 
 // desk
-box(3.2, 0.15, 1.6, 0xc9a27a, 0, 1.2, 0, {
+box(3.2, 0.15, 1.6, 0xd9a86f, 0, 1.2, 0, {
   title: "Desk (BoxGeometry + MeshStandardMaterial)",
   text: "A mesh is a shape plus a material. Both of these are just a box with a position."
 });
@@ -72,7 +72,7 @@ bulb.position.set(-1.4, 2.25, 0);
 scene.add(bulb);
 
 // bookshelf
-box(1.2, 3.4, 0.5, 0x5b7a6a, -3.6, 1.7, -4.4, {
+box(1.2, 3.4, 0.5, 0x7d8f69, -3.6, 1.7, -4.4, {
   title: "Bookshelf (the animation loop)",
   text: "The lamp bulb pulses because a function runs about 60 times a second and nudges its values a little each frame."
 });
