@@ -1,0 +1,11 @@
+html, body { height: 100%; margin: 0; background: #1d2230; }
+body { font-family: Georgia, "Times New Roman", serif; overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+canvas { display: block; }
+#panel {
+  position: fixed; left: 12px; right: 12px; bottom: 12px;
+  max-width: 440px; background: #f3ead9; color: #2a2118;
+  padding: 14px 18px; border-radius: 10px; line-height: 1.45;
+}
+#panel h1 { font-size: 1.05rem; margin: 0 0 4px; }
+#panel p { margin: 0; font-size: .95rem; color: #6b5b49; }
