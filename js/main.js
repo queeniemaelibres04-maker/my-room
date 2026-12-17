@@ -113,6 +113,8 @@ leaves.userData = { title: "Plant", text: "Click to read about me.", tab: "about
 clickable.push(leaves);
 scene.add(leaves);
 
+Animations.init({ leaves, lampLight });
+
 // 6. INTERACTION: mouse position -> ray -> which object?
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
@@ -150,6 +152,7 @@ function animate(time) {
   camera.position.x += (5 + targetX * 1.2 - camera.position.x) * 0.05;
   camera.position.y += (4 + targetY * 0.6 - camera.position.y) * 0.05;
   camera.lookAt(0, 1.4, 0);
+  Animations.update();
   renderer.render(scene, camera);
 }
 animate(0);
