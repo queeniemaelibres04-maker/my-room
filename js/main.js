@@ -1,6 +1,6 @@
 // 1. SCENE: the empty 3D world everything lives in
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x1d2230);
+scene.background = new THREE.Color(0x2b2230);
 
 // 2. CAMERA: your eyes (field of view, aspect ratio, near, far)
 const stage = document.getElementById("stage");
